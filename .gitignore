@@ -1,0 +1,22 @@
+# Environments
+.pixi
+.magic
+*.egg-info
+
+# OS
+.DS_Store
+
+# YOLO
+*.pt
+runs/
+*.cache
+
+# Generated split (recreate with: python train_val_split.py --datapath raw)
+data/train/
+data/validation/
+
+# Archives
+*.zip
+
+# Editor backups
+*~
