@@ -1,5 +1,5 @@
 [project]
-authors = ["Joakim Eriksson <joakim.eriksson@ri.se>"]
+authors = ["Joakim Eriksson <joakim.eriksson@ri.se>", "Niclas Finne <niclas.finne@ri.se>", "Anders Holst <anders.holst@ri.se>"]
 channels = ["conda-forge"]
 description = "Candy detection dataset and training scripts for YOLO11"
 name = "candy-yolo11-dataset"
