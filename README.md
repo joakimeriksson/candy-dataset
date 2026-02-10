@@ -2,6 +2,8 @@
 
 An annotated dataset for detecting and classifying 13 types of candy using YOLO object detection models. Images were annotated using [Label Studio](https://labelstud.io/).
 
+**Authors:** Joakim Eriksson, Niclas Finne, Anders Holst — [RISE Research Institutes of Sweden](https://www.ri.se/)
+
 ## Classes (13)
 
 | ID | Name |
