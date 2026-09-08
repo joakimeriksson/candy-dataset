@@ -1,4 +1,5 @@
 # Environments
+.venv
 .pixi
 .magic
 *.egg-info
@@ -8,6 +9,7 @@
 
 # YOLO
 *.pt
+!models/*.pt
 runs/
 *.cache
 
@@ -20,3 +22,6 @@ data/validation/
 
 # Editor backups
 *~
+
+# Python
+__pycache__/

@@ -1,0 +1,22 @@
+[project]
+name = "candy-yolo11-dataset"
+version = "0.1.0"
+description = "Candy detection dataset and training scripts for YOLO11"
+readme = "README.md"
+license = { text = "CC-BY-4.0" }
+authors = [
+    { name = "Joakim Eriksson", email = "joakim.eriksson@ri.se" },
+    { name = "Niclas Finne", email = "niclas.finne@ri.se" },
+    { name = "Anders Holst", email = "anders.holst@ri.se" },
+]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "ultralytics>=8.3.81,<9",
+    "torch>=2.6.0,<3",
+    "torchvision>=0.21.0",
+    "numpy>=2.1.1,<3",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
