@@ -1,10 +1,10 @@
 # Candy Dataset
 
-An annotated dataset for detecting and classifying 13 types of candy using YOLO object detection models. Images were annotated using [Label Studio](https://labelstud.io/).
+An annotated dataset for detecting and classifying 24 types of candy using YOLO object detection models. Images were annotated using [Label Studio](https://labelstud.io/).
 
 **Authors:** Joakim Eriksson, Niclas Finne, Anders Holst — [RISE Research Institutes of Sweden](https://www.ri.se/)
 
-## Classes (13)
+## Classes (24)
 
 | ID | Name |
 |----|------|
@@ -21,10 +21,21 @@ An annotated dataset for detecting and classifying 13 types of candy using YOLO 
 | 10 | Riesen |
 | 11 | Snickers |
 | 12 | VanillaToffee |
+| 13 | Bounty |
+| 14 | DelizeCaramel |
+| 15 | FazerBlue |
+| 16 | Japp |
+| 17 | Kexchoklad |
+| 18 | MarianneBlue |
+| 19 | RiseBlue |
+| 20 | RiseRed |
+| 21 | RiseYellow |
+| 22 | Rollo |
+| 23 | Twix |
 
 ## Dataset
 
-- **Total images:** 167
+- **Total images:** 205 (classes 13-23 were added in December 2026 from 38 photos taken on the Candytron table, `raw/*/candytron-20261218-*`)
 - **Format:** YOLO (normalized bounding boxes in `.txt` files)
 - Raw images and labels are stored in `raw/`. The train/validation split is generated from this.
 
@@ -55,14 +66,17 @@ compare_models.py  # Validate models on the split and print a comparison table
 
 ## Pretrained models
 
-Three models are included in `models/`. All numbers below are measured on the
-same 34-image validation split of this dataset (`train_val_split.py`, seed 42).
+Four models are included in `models/`. The first three were measured on the
+34-image validation split of the original 13-class dataset (`train_val_split.py`,
+seed 42); the 24-class model on the 41-image split of the current dataset (same
+script and seed, so the numbers are not directly comparable).
 
 | Model | Classes | Size | Precision | Recall | mAP50 | mAP50-95 |
 |-------|---------|------|-----------|--------|-------|----------|
 | `candy-yolo11s.pt` | 13 (this dataset) | 19 MB | 0.936 | 0.960 | 0.948 | 0.689 |
 | `candy-yolo11m.pt` | 13 (this dataset) | 40 MB | 0.922 | 0.959 | 0.953 | 0.690 |
 | `candytron-yolo11m-17cls.pt` | 17 (see below) | 40 MB | 0.956 | 0.841 | 0.884 | 0.653 |
+| `candytron-yolo11m-24cls.pt` | 24 (this dataset) | 41 MB | 0.943 | 0.906 | 0.946 | 0.712 |
 
 `candy-yolo11s.pt` and `candy-yolo11m.pt` were trained from scratch on this repo
 with the command in [Training](#training) (100 epochs, imgsz 640, 180° rotation
@@ -83,6 +97,12 @@ and its class IDs are shifted by one relative to `data.yaml`:
 Its lower recall on this split comes mostly from VanillaToffee and Nutcreme,
 which it sometimes labels as its extra VanillaFudge/Whitenut classes. Do not
 fine-tune it against this repo's `data.yaml` without remapping the labels.
+
+`candytron-yolo11m-24cls.pt` is trained on this repo with `data.yaml` as it is
+(24 classes, class IDs as in the table above): the training command below with
+`model=yolo11m.pt`, 100 epochs. The new classes have only 1-6 validation boxes
+each, so their numbers are rough; Rollo (mAP50 0.50) and MarianneBlue (recall 0.60)
+are the weakest and need more photos.
 
 Run a model on an image, folder, video or camera:
 
